@@ -1,0 +1,18 @@
+local player = game.Players.LocalPlayer
+local gui = player:WaitForChild("PlayerGui")
+
+local button = script.Parent
+
+button.MouseButton1Click:Connect(function()
+	for _,v in pairs(gui:GetChildren()) do
+		if v:IsA("ScreenGui") and v ~= script.Parent.Parent then
+			v.Enabled = false
+		end
+	end
+
+	game:GetService("StarterGui"):SetCore("SendNotification",{
+		Title = "Photo Mode";
+		Text = "ซ่อน UI แล้ว";
+		Duration = 3;
+	})
+end)
